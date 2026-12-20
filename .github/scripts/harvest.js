@@ -1,4 +1,4 @@
-// Hourly job of growgraph/cla, run by .github/workflows/harvest.yml.
+// Daily job of growgraph/cla, run by .github/workflows/harvest.yml.
 //
 // 1. Copies the acceptances recorded in every public Growgraph repository (its `cla-signatures`
 //    branch) into the shared list on this repository's `signatures` branch, so an acceptance made
@@ -66,7 +66,7 @@ function driftBody(drift) {
   for (const { repo, problem } of drift) {
     lines.push(`- [${repo}](https://github.com/${CENTRAL.owner}/${repo}): ${problem === 'missing' ? 'no `CLA.md`' : '`CLA.md` differs'}`);
   }
-  lines.push('', '<sub>Updated by the hourly harvest; closed when every copy matches.</sub>');
+  lines.push('', '<sub>Updated by the daily harvest; closed when every copy matches.</sub>');
   return lines.join('\n');
 }
 

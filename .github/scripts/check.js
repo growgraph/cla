@@ -4,7 +4,7 @@
 // A pull request passes when every author of its commits, and its opener, has write access to the
 // repository or has accepted the CLA in any Growgraph repository. Acceptances are looked up in
 // three places, cheapest first: the shared list in growgraph/cla, the repository's own list, and
-// the lists of the other public repositories (which the hourly harvest has not copied yet).
+// the lists of the other public repositories (which the daily harvest has not copied yet).
 //
 // Contributors accept as section 11 of the CLA says, by commenting SIGN_PHRASE on a pull request.
 // The acceptance is recorded in the repository's own list at once, with the caller's token; the

@@ -5,7 +5,7 @@ name: Harvest CLA acceptances
 
 on:
     schedule:
-    -   cron: 17 * * * *
+    -   cron: 17 4 * * *    # daily; the check reads the other public lists itself
     workflow_dispatch:
 
 permissions:

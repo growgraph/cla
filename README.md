@@ -23,7 +23,7 @@ form at the end of the agreement).
   repository or has accepted the CLA. The result is the `cla` commit status.
 - An acceptance comment is recorded at once in the repository it was made in, on its
   `cla-signatures` branch.
-- Every hour, [`harvest.yml`](.github/workflows/harvest.yml) copies the acceptances recorded in
+- Once a day, [`harvest.yml`](.github/workflows/harvest.yml) copies the acceptances recorded in
   the public Growgraph repositories into the shared list, `signatures/cla-v1.0.json` on this
   repository's [`signatures`](https://github.com/growgraph/cla/tree/signatures) branch. Until then the check also reads the
   other public repositories' lists directly.
