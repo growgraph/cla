@@ -1,0 +1,27 @@
+# The Growgraph CLA check, called by each repository's .github/workflows/cla.yml (templates/cla.yml).
+# Logic: .github/scripts/check.js. The result is the `cla` commit status on the pull request.
+#
+# It runs with the calling repository's token and permissions, and in its event context. It checks
+# out only this repository's scripts, at the tag below, and never runs pull request code, which is
+# what makes the caller's pull_request_target trigger safe.
+name: CLA check
+
+on:
+    workflow_call:
+
+jobs:
+    cla:
+        runs-on: ubuntu-latest
+        steps:
+        -   uses: actions/checkout@v7
+            with:
+                repository: growgraph/cla
+                # Moves together with the tag the callers pin (`uses: …/check.yml@v1`).
+                ref: v1
+                sparse-checkout: .github/scripts
+                persist-credentials: false
+        -   uses: actions/github-script@v9
+            with:
+                script: |
+                    const check = require('./.github/scripts/check.js');
+                    await check({ github, context, core });

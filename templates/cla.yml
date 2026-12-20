@@ -1,0 +1,28 @@
+# Growgraph CLA check: every author of a pull request must have accepted CLA.md, in any Growgraph
+# repository. Logic and the shared acceptance list: https://github.com/growgraph/cla
+#
+# pull_request_target runs with this repository's token so the check can comment and record
+# acceptances on pull requests from forks. It is safe because the called workflow checks out only
+# growgraph/cla's scripts and never runs pull request code.
+name: CLA
+
+on:
+    pull_request_target:
+        types: [opened, reopened, synchronize]
+    issue_comment:
+        types: [created]
+
+permissions:
+    contents: write        # record acceptances on the cla-signatures branch
+    issues: write          # comment on the pull request
+    pull-requests: write   # read pull request commits
+    statuses: write        # set the `cla` commit status
+
+concurrency:
+    group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
+    cancel-in-progress: false
+
+jobs:
+    cla:
+        if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+        uses: growgraph/cla/.github/workflows/check.yml@v1

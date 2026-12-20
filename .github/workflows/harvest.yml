@@ -1,0 +1,30 @@
+# Copies the CLA acceptances recorded in every public Growgraph repository into the shared list on
+# the `signatures` branch, and reports CLA.md copies that differ from the canonical one.
+# Logic: .github/scripts/harvest.js.
+name: Harvest CLA acceptances
+
+on:
+    schedule:
+    -   cron: 17 * * * *
+    workflow_dispatch:
+
+permissions:
+    contents: write        # write the shared list on the signatures branch
+    issues: write          # open, update and close the drift issue
+
+concurrency:
+    group: harvest
+    cancel-in-progress: false
+
+jobs:
+    harvest:
+        runs-on: ubuntu-latest
+        steps:
+        -   uses: actions/checkout@v7
+            with:
+                persist-credentials: false
+        -   uses: actions/github-script@v9
+            with:
+                script: |
+                    const harvest = require('./.github/scripts/harvest.js');
+                    await harvest({ github, context, core });
